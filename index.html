@@ -3,343 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ViceVPN — быстрый и приватный VPN</title>
-<meta name="description" content="ViceVPN: стабильный VPN с подключением в одно касание. 3 дня бесплатно, оплата через Telegram-бота.">
+<title>ViceVPN: три дня бесплатно</title>
+<meta name="description" content="VPN с ключом в Telegram-боте. 3 дня бесплатно на 3 устройства, без карты. Дальше от 255 ₽ в месяц.">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff4f7b'/><path d='M8 9l8 15 8-15' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<meta name="theme-color" content="#110a22">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23110a22'/><path d='M4 22a12 12 0 0 1 24 0z' fill='%23ff8a3d'/><path d='M4 17h24M4 20h24' stroke='%23110a22' stroke-width='1.6'/><path d='M4 25h24' stroke='%232ee6d6' stroke-width='2'/></svg>">
 <style>
   :root {
-    --bg: #0d0e13;
-    --bg-2: #15171f;
-    --card: #1b1e28;
-    --line: #2a2e3b;
-    --text: #f2f3f7;
-    --muted: #9aa0b2;
-    --accent: #ff4f7b;
-    --accent-2: #7b6cff;
-    --ok: #3ddc97;
-    --radius: 16px;
+    --night: #110a22;
+    --night-2: #1a0f33;
+    --line: #34235a;
+    --cream: #fff4e8;
+    --muted: #c4b5dc;
+    --pink: #ff3d8b;
+    --orange: #ff8a3d;
+    --sun: #ffc75a;
+    --teal: #2ee6d6;
+    --display: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--night);
+    color: var(--cream);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(13, 14, 19, .82);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+  /* Hero */
+  .hero {
+    background: linear-gradient(180deg, #0c0619 0%, #1c0d3a 55%, #3a1352 100%);
   }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -.02em; }
-  .logo-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; }
-  .nav-links { display: flex; gap: 24px; font-size: 15px; }
-  .nav-links a { color: var(--muted); text-decoration: none; }
-  .nav-links a:hover { color: var(--text); }
+  .top { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; gap: 16px; }
+  .logo {
+    font: italic 900 22px/1 var(--display); letter-spacing: -.02em;
+    text-decoration: none;
+  }
+  .logo b { color: var(--teal); font-weight: 900; }
+  .top nav { display: flex; gap: 24px; font-size: 15px; font-weight: 600; }
+  .top nav a { text-decoration: none; color: var(--muted); }
+  .top nav a:hover { color: var(--cream); }
 
+  .intro { padding-top: 88px; padding-bottom: 40px; }
+  .intro > * { max-width: 760px; }
+  h1, h2 {
+    font-family: var(--display); font-style: italic; font-weight: 900;
+    text-transform: uppercase; letter-spacing: -.035em; line-height: .95;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(44px, 8.4vw, 104px);
+    text-shadow: .045em .045em 0 var(--pink);
+  }
+  .lead { font-size: clamp(18px, 2.1vw, 21px); color: var(--muted); max-width: 520px; margin: 32px 0 36px; }
+  .lead strong { color: var(--cream); font-weight: 600; }
+  .act { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 28px; }
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 14px 24px; border-radius: 12px; border: 0;
-    background: linear-gradient(135deg, var(--accent), #ff7a59);
-    color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
-    box-shadow: 0 8px 24px rgba(255, 79, 123, .25);
-    transition: transform .15s, box-shadow .15s;
+    display: inline-block;
+    padding: 17px 28px;
+    background: var(--pink); color: var(--night);
+    font: italic 900 18px/1 var(--display); text-transform: uppercase; letter-spacing: .01em;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--teal);
+    transition: transform .12s, box-shadow .12s;
   }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255, 79, 123, .35); }
-  .btn-small { padding: 9px 16px; font-size: 14px; box-shadow: none; }
-  .btn-ghost { background: transparent; border: 1px solid var(--line); box-shadow: none; }
-  .btn-ghost:hover { border-color: var(--muted); box-shadow: none; }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--teal); }
+  .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--teal); }
+  .act a.more { color: var(--cream); font-weight: 600; text-decoration-color: var(--orange); text-underline-offset: 5px; text-decoration-thickness: 2px; }
 
-  .hero { padding: 96px 0 72px; text-align: center; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -40% -20% auto; height: 640px; z-index: -1;
-    background: radial-gradient(closest-side, rgba(123, 108, 255, .25), transparent),
-                radial-gradient(closest-side at 70% 40%, rgba(255, 79, 123, .18), transparent);
+  .scene { display: block; width: 100%; height: clamp(190px, 30vw, 380px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ripple { animation: drift 6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    .ripple:nth-child(2n) { animation-duration: 4.5s; animation-delay: -2s; }
   }
-  .badge { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 14px; margin-bottom: 24px; background: var(--bg-2); }
-  .badge b { color: var(--ok); }
-  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -.035em; }
-  h1 span { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 620px; margin: 0 auto 36px; }
-  .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .hero-note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  @keyframes drift { from { transform: scaleX(.86); } to { transform: scaleX(1.08); } }
 
-  section { padding: 72px 0; }
-  .section-head { text-align: center; margin-bottom: 44px; }
-  h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 12px; letter-spacing: -.03em; }
-  .section-head p { color: var(--muted); margin: 0; }
+  /* Sections */
+  section { padding: 96px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 40px 56px; align-items: start; }
+  h2 { font-size: clamp(32px, 3.9vw, 46px); overflow-wrap: break-word; }
 
-  .grid { display: grid; gap: 16px; }
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .grid-2 { grid-template-columns: repeat(2, 1fr); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-  .card h3 { margin: 12px 0 8px; font-size: 19px; }
-  .card p { margin: 0; color: var(--muted); }
-  .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); display: grid; place-items: center; font-size: 22px; }
-
-  .steps { counter-reset: step; }
-  .step { position: relative; padding-left: 64px; }
-  .step::before {
-    counter-increment: step; content: counter(step);
-    position: absolute; left: 24px; top: 28px;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center; font-weight: 800; font-size: 14px;
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  ol.steps li {
+    counter-increment: n;
+    display: grid; grid-template-columns: 76px 1fr; gap: 16px;
+    padding: 22px 0; border-top: 1px solid var(--line);
+    font-size: 19px;
   }
-  .step h3 { margin-top: 0; }
+  ol.steps li:first-child { border-top: 0; padding-top: 0; }
+  ol.steps li::before {
+    content: counter(n);
+    font: italic 900 60px/.85 var(--display);
+    color: transparent; -webkit-text-stroke: 2px var(--pink);
+  }
+  ol.steps span { display: block; color: var(--muted); font-size: 16px; margin-top: 4px; }
 
-  .plans { max-width: 820px; margin: 0 auto; }
-  .plan { display: flex; flex-direction: column; }
-  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-  .plan-tag { align-self: flex-start; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
-  .plan h3 { font-size: 24px; margin: 8px 0 4px; }
-  .price { font-size: 44px; font-weight: 800; letter-spacing: -.03em; margin: 16px 0 0; }
-  .price small { font-size: 16px; font-weight: 500; color: var(--muted); }
-  .price-old { color: var(--muted); text-decoration: line-through; font-size: 15px; }
-  .plan ul { list-style: none; padding: 0; margin: 20px 0 28px; flex: 1; }
-  .plan li { padding: 6px 0 6px 28px; position: relative; color: var(--muted); }
-  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 800; }
-  .plan li b { color: var(--text); }
-  .term-table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 15px; }
-  .term-table th, .term-table td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; }
-  .term-table th { color: var(--muted); font-weight: 500; }
-  .term-table td:not(:first-child), .term-table th:not(:first-child) { text-align: right; }
-  .save { color: var(--ok); font-weight: 700; }
-  .fine { font-size: 13px; color: var(--muted); margin-top: 16px; text-align: center; }
+  dl.spec { margin: 0; }
+  dl.spec div { display: grid; grid-template-columns: 150px 1fr; gap: 6px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  dl.spec div:first-child { border-top: 0; padding-top: 4px; }
+  dl.spec dt { font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); padding-top: 4px; }
+  dl.spec dd { margin: 0; font-size: 18px; }
+  dl.spec dd span { color: var(--muted); }
 
-  .pay { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .chip { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 15px; }
+  /* Prices */
+  .deadline { margin: 0 0 22px; font-weight: 700; color: var(--sun); }
+  table.prices { width: 100%; border-collapse: collapse; }
+  .prices th, .prices td { padding: 16px 0; border-top: 1px solid var(--line); text-align: right; vertical-align: top; }
+  .prices thead th { border-top: 0; padding-top: 0; }
+  .prices thead th:first-child, .prices tbody th { text-align: left; }
+  .prices td, .prices thead th + th { padding-left: 12px; }
+  .prices thead th { font-weight: 400; }
+  .plan { display: block; font: italic 900 clamp(20px, 2.6vw, 28px)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+  .dev { display: block; color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .prices tbody th { font-weight: 600; font-size: 17px; }
+  .off { display: block; color: var(--teal); font-weight: 800; font-size: 15px; }
+  .prices td { font: 800 clamp(20px, 2.6vw, 28px)/1.15 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+  .prices td s { display: block; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+  .prices td small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+  .prices tbody tr:last-child td { color: var(--sun); }
+  .prices col.plan-col { width: 32%; }
+  dl.spec.terms { margin-top: 40px; border-top: 1px solid var(--line); }
+  dl.spec.terms div:first-child { padding-top: 20px; }
+  .terms + .btn { margin-top: 36px; }
 
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--muted); font-size: 22px; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { color: var(--muted); margin: 12px 0 0; }
-  .faq { max-width: 760px; margin: 0 auto; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 36px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-  .cta-final { text-align: center; background: linear-gradient(135deg, rgba(255,79,123,.12), rgba(123,108,255,.12)); border: 1px solid var(--line); border-radius: 24px; padding: 56px 24px; }
-  .cta-final p { color: var(--muted); margin: 0 0 28px; }
-
-  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
-  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a { color: var(--muted); }
-
-  @media (max-width: 820px) {
-    .grid-3, .grid-2 { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    .hero { padding: 64px 0 48px; }
-    section { padding: 56px 0; }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .intro { padding-top: 56px; padding-bottom: 28px; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .top nav { gap: 18px; }
+    .top nav .hide-s { display: none; }
+    .lead { margin: 24px 0 30px; }
+    ol.steps li { grid-template-columns: 52px 1fr; font-size: 18px; }
+    ol.steps li::before { font-size: 44px; }
+    dl.spec div { grid-template-columns: 1fr; }
+    dl.spec dd { font-size: 17px; }
+    .prices th, .prices td { padding: 14px 0; }
+    .prices tbody th { font-size: 15px; }
+    .plan { font-size: 18px; }
+    .dev { font-size: 14px; }
+    .prices td small { font-size: 13px; }
+    .btn { width: 100%; text-align: center; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#">
-      <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M7 8l9 17 9-17" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      ViceVPN
-    </a>
-    <nav class="nav-links">
-      <a href="#features">Возможности</a>
-      <a href="#how">Как подключить</a>
-      <a href="#plans">Тарифы</a>
-      <a href="#faq">Вопросы</a>
+<header class="hero">
+  <div class="wrap top">
+    <a class="logo" href="#" aria-label="ViceVPN">VICE<b>VPN</b></a>
+    <nav>
+      <a href="#prices">Тарифы</a>
+      <a class="js-bot hide-s" href="#">Telegram-бот</a>
     </nav>
-    <a class="btn btn-small js-bot" href="#">Попробовать</a>
   </div>
+
+  <div class="wrap intro">
+    <h1>Три дня VPN бесплатно</h1>
+    <p class="lead">Ключ на <strong>3 устройства</strong> бот выдаёт сразу после «Старт». Без карты и без подписки на каналы.</p>
+    <div class="act">
+      <a class="btn js-bot" href="#">Получить ключ</a>
+      <a class="more" href="#prices">Дальше от 255 ₽ в месяц</a>
+    </div>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a1352" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#8a1f6e" stop-opacity=".55"/>
+        <stop offset=".85" stop-color="#ff3d8b" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#ff8a3d" stop-opacity=".85"/>
+      </linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd76a"/>
+        <stop offset=".5" stop-color="#ff8a3d"/>
+        <stop offset="1" stop-color="#ff3d8b"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a0f47"/>
+        <stop offset="1" stop-color="#110a22"/>
+      </linearGradient>
+      <mask id="bands">
+        <rect x="0" y="0" width="1200" height="380" fill="#fff"/>
+        <rect x="0" y="176" width="1200" height="4" fill="#000"/>
+        <rect x="0" y="196" width="1200" height="6" fill="#000"/>
+        <rect x="0" y="216" width="1200" height="8" fill="#000"/>
+        <rect x="0" y="236" width="1200" height="10" fill="#000"/>
+        <rect x="0" y="256" width="1200" height="12" fill="#000"/>
+      </mask>
+      <path id="frond" d="M0 0C30-26 82-30 128 4C120 0 112-2 104-2L110 10C98 2 88-2 78-3L80 9C70 1 60-3 50-4L50 6C38-1 18-3 0 0Z"/>
+    </defs>
+
+    <rect x="0" y="0" width="1200" height="280" fill="url(#glow)"/>
+    <g mask="url(#bands)">
+      <path d="M560 280a170 170 0 0 1 340 0z" fill="url(#sun)"/>
+    </g>
+
+    <g fill="#1e0b35">
+      <rect x="380" y="228" width="34" height="52"/>
+      <rect x="418" y="196" width="26" height="84"/>
+      <rect x="448" y="240" width="40" height="40"/>
+      <rect x="930" y="214" width="30" height="66"/>
+      <rect x="964" y="178" width="22" height="102"/>
+      <rect x="990" y="236" width="46" height="44"/>
+      <rect x="1040" y="252" width="30" height="28"/>
+    </g>
+    <g fill="#2ee6d6">
+      <rect x="424" y="206" width="4" height="4"/><rect x="434" y="206" width="4" height="4"/>
+      <rect x="424" y="222" width="4" height="4"/><rect x="434" y="238" width="4" height="4"/>
+      <rect x="970" y="190" width="4" height="4"/><rect x="978" y="206" width="4" height="4"/>
+      <rect x="970" y="222" width="4" height="4"/>
+    </g>
+
+    <rect x="0" y="280" width="1200" height="100" fill="url(#sea)"/>
+    <rect x="0" y="279" width="1200" height="2" fill="#2ee6d6" opacity=".7"/>
+    <g fill="#ff8a3d">
+      <rect class="ripple" x="590" y="290" width="280" height="3" opacity=".8"/>
+      <rect class="ripple" x="615" y="302" width="230" height="3" fill="#ff3d8b" opacity=".75"/>
+      <rect class="ripple" x="645" y="316" width="170" height="3" opacity=".6"/>
+      <rect class="ripple" x="675" y="332" width="110" height="3" fill="#ff3d8b" opacity=".5"/>
+      <rect class="ripple" x="705" y="350" width="50" height="3" opacity=".4"/>
+    </g>
+
+    <g fill="#0a0416">
+      <!-- left palm -->
+      <path d="M262 108C254 190 236 290 196 380H226C258 290 272 190 272 108Z"/>
+      <g transform="translate(266 106)">
+        <use href="#frond" transform="rotate(-24)"/>
+        <use href="#frond" transform="rotate(12) scale(.95)"/>
+        <use href="#frond" transform="rotate(44) scale(.8)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(-30)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(6) scale(.95)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(40) scale(.8)"/>
+        <use href="#frond" transform="rotate(-70) scale(.7)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(-74) scale(.65)"/>
+      </g>
+      <!-- small left palm -->
+      <path d="M128 190C132 250 138 320 150 380H168C152 320 140 250 136 190Z"/>
+      <g transform="translate(132 188) scale(.62)">
+        <use href="#frond" transform="rotate(-20)"/>
+        <use href="#frond" transform="rotate(20)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(-24)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(16)"/>
+        <use href="#frond" transform="rotate(-66) scale(.7)"/>
+      </g>
+      <!-- right palm -->
+      <path d="M1076 150C1084 220 1100 300 1130 380H1104C1078 300 1066 220 1066 150Z"/>
+      <g transform="translate(1071 148) scale(.82)">
+        <use href="#frond" transform="rotate(-28)"/>
+        <use href="#frond" transform="rotate(10)"/>
+        <use href="#frond" transform="rotate(42) scale(.8)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(-20)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(18) scale(.9)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(48) scale(.75)"/>
+        <use href="#frond" transform="rotate(-72) scale(.7)"/>
+      </g>
+    </g>
+  </svg>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap">
-      <div class="badge"><b>●</b> 3 дня бесплатно — без карты</div>
-      <h1>VPN, который <span>просто работает</span></h1>
-      <p class="lead">Подключение в одно касание, автоматический выбор самого быстрого сервера и честные условия без мелкого шрифта.</p>
-      <div class="hero-cta">
-        <a class="btn js-bot" href="#">Получить ключ в Telegram</a>
-        <a class="btn btn-ghost" href="#plans">Смотреть тарифы</a>
-      </div>
-      <p class="hero-note">Ключ выдаётся сразу, без подписки на каналы</p>
-    </div>
-  </div>
-
-  <section id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Почему ViceVPN</h2>
-        <p>Всё, что нужно от VPN, и ничего лишнего</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="icon">⚡</div>
-          <h3>Умный выбор сервера</h3>
-          <p>Сервис сам проверяет узлы и подключает к самому быстрому и стабильному. Если сервер упал — переключение произойдёт автоматически.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🔒</div>
-          <h3>Приватность</h3>
-          <p>Не храним историю посещений и не продаём данные. Весь трафик шифруется современными протоколами.</p>
-        </div>
-        <div class="card">
-          <div class="icon">📱</div>
-          <h3>Все устройства</h3>
-          <p>iPhone, Android, Mac, Windows. Один ключ — до 3 или 6 устройств, в зависимости от тарифа.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🌍</div>
-          <h3>Серверы в Европе</h3>
-          <p>Германия, Нидерланды, Финляндия, Швеция и другие локации — выбирайте вручную или доверьтесь автовыбору.</p>
-        </div>
-        <div class="card">
-          <div class="icon">♾️</div>
-          <h3>Без лимита трафика</h3>
-          <p>Смотрите видео, играйте и работайте без счётчика гигабайт.</p>
-        </div>
-        <div class="card">
-          <div class="icon">💬</div>
-          <h3>Живая поддержка</h3>
-          <p>Если что-то не получается, пишите в бота — поможем подключиться и ответим, когда решим проблему.</p>
-        </div>
-      </div>
+  <section id="setup">
+    <div class="wrap cols">
+      <h2>Как подключить</h2>
+      <ol class="steps">
+        <li><div>Нажмите «Старт» в Telegram&#8209;боте.<span>Ключ придёт ответным сообщением.</span></div></li>
+        <li><div>Установите приложение Happ.<span>Есть для iPhone, Android, Mac и Windows. Бесплатное.</span></div></li>
+        <li><div>Нажмите в боте «Добавить».<span>Ключ импортируется в Happ одним касанием. Включайте VPN.</span></div></li>
+      </ol>
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Подключение за 2 минуты</h2>
-        <p>Никаких настроек вручную</p>
-      </div>
-      <div class="grid grid-3 steps">
-        <div class="card step">
-          <h3>Откройте бота</h3>
-          <p>Нажмите «Старт» в нашем Telegram-боте и получите пробный ключ на 3 дня.</p>
+  <section id="service">
+    <div class="wrap cols">
+      <h2>Что внутри</h2>
+      <dl class="spec">
+        <div>
+          <dt>Серверы</dt>
+          <dd>Германия, Нидерланды, Финляндия, Швеция и другие. <span>Подключаем к самому быстрому автоматически, а если сервер перестанет отвечать, переключаем на соседний.</span></dd>
         </div>
-        <div class="card step">
-          <h3>Установите Happ</h3>
-          <p>Бесплатное приложение из App Store, Google Play или для компьютера.</p>
+        <div>
+          <dt>Трафик</dt>
+          <dd>Без лимита. <span>Правило честного использования защищает от перепродажи ключей и не мешает обычной работе.</span></dd>
         </div>
-        <div class="card step">
-          <h3>Нажмите «Добавить»</h3>
-          <p>Ключ импортируется в приложение в одно касание. Включите VPN — готово.</p>
+        <div>
+          <dt>Логи</dt>
+          <dd>Не записываем, какие сайты вы открываете. <span>Храним только данные подписки и число устройств.</span></dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 
-  <section id="plans">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Тарифы</h2>
-        <p>Стартовая цена для первых клиентов: −27%</p>
-      </div>
-      <div class="grid grid-2 plans">
-        <div class="card plan">
-          <span class="plan-tag">Для себя</span>
-          <h3>Базовый</h3>
-          <p>Для одного человека и его гаджетов</p>
-          <div class="price">255 ₽ <small>/ мес</small></div>
-          <div class="price-old">349 ₽</div>
-          <ul>
-            <li><b>3 устройства</b> одновременно</li>
-            <li>Все серверы и автовыбор</li>
-            <li>Без лимита трафика</li>
-            <li>Поддержка в Telegram</li>
-          </ul>
-          <a class="btn btn-ghost js-bot" href="#">Выбрать Базовый</a>
-        </div>
-        <div class="card plan featured">
-          <span class="plan-tag">Выгоднее</span>
-          <h3>Семейный</h3>
-          <p>Для семьи или небольшой группы</p>
-          <div class="price">452 ₽ <small>/ мес</small></div>
-          <div class="price-old">619 ₽</div>
-          <ul>
-            <li><b>6 устройств</b> одновременно</li>
-            <li>Все серверы и автовыбор</li>
-            <li>Без лимита трафика</li>
-            <li>Поддержка в Telegram</li>
-          </ul>
-          <a class="btn js-bot" href="#">Выбрать Семейный</a>
-        </div>
-      </div>
-
-      <div class="plans">
-        <table class="term-table">
+  <section id="prices">
+    <div class="wrap cols">
+      <h2>Тарифы</h2>
+      <div>
+        <p class="deadline">Стартовые цены до 7&nbsp;декабря 2026&nbsp;года</p>
+        <table class="prices">
+          <colgroup><col><col class="plan-col"><col class="plan-col"></colgroup>
           <thead>
-            <tr><th>Срок</th><th>Скидка</th><th>Базовый</th><th>Семейный</th></tr>
+            <tr>
+              <th scope="col"><span class="dev">Срок</span></th>
+              <th scope="col"><span class="plan">Базовый</span><span class="dev">3 устройства</span></th>
+              <th scope="col"><span class="plan">Семейный</span><span class="dev">6 устройств</span></th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>1 месяц</td><td>—</td><td>255 ₽</td><td>452 ₽</td></tr>
-            <tr><td>3 месяца</td><td class="save">−10%</td><td>688 ₽</td><td>1 220 ₽</td></tr>
-            <tr><td>6 месяцев</td><td class="save">−20%</td><td>1 223 ₽</td><td>2 169 ₽</td></tr>
-            <tr><td>12 месяцев</td><td class="save">−30%</td><td>2 140 ₽ <small>(178 ₽/мес)</small></td><td>3 796 ₽ <small>(316 ₽/мес)</small></td></tr>
+            <tr>
+              <th scope="row">1 месяц</th>
+              <td><s aria-label="Обычная цена 349 ₽">349 ₽</s>255 ₽</td>
+              <td><s aria-label="Обычная цена 619 ₽">619 ₽</s>452 ₽</td>
+            </tr>
+            <tr>
+              <th scope="row">3 месяца<span class="off">−10%</span></th>
+              <td>688 ₽</td>
+              <td>1 220 ₽</td>
+            </tr>
+            <tr>
+              <th scope="row">6 месяцев<span class="off">−20%</span></th>
+              <td>1 223 ₽</td>
+              <td>2 169 ₽</td>
+            </tr>
+            <tr>
+              <th scope="row">12 месяцев<span class="off">−30%</span></th>
+              <td>2 140 ₽<small>178 ₽ в месяц</small></td>
+              <td>3 796 ₽<small>316 ₽ в месяц</small></td>
+            </tr>
           </tbody>
         </table>
-        <p class="fine">Стартовые цены действуют до {дата}. Возврат полной суммы в течение 7 дней после первой оплаты.</p>
-      </div>
-    </div>
-  </section>
 
-  <section id="pay">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Удобная оплата</h2>
-        <p>Прямо в Telegram-боте</p>
-      </div>
-      <div class="pay">
-        <span class="chip">СБП</span>
-        <span class="chip">Карты РФ</span>
-        <span class="chip">Зарубежные карты</span>
-        <span class="chip">Telegram Stars</span>
-        <span class="chip">Криптовалюта</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap faq">
-      <div class="section-head">
-        <h2>Частые вопросы</h2>
-      </div>
-      <details>
-        <summary>Как работает бесплатная проба?</summary>
-        <p>После «Старт» в боте вы сразу получаете ключ на 3 дня для 3 устройств. Карта не нужна, подписываться на каналы тоже.</p>
-      </details>
-      <details>
-        <summary>Какое приложение нужно?</summary>
-        <p>Мы рекомендуем Happ — оно бесплатное и есть для iPhone, Android, Mac и Windows. Ключ добавляется в него одной кнопкой из бота.</p>
-      </details>
-      <details>
-        <summary>Есть ли ограничение по трафику?</summary>
-        <p>Нет, лимита по гигабайтам нет. Действует политика честного использования: она защищает сервис от перепродажи ключей и не мешает обычной работе.</p>
-      </details>
-      <details>
-        <summary>Можно ли вернуть деньги?</summary>
-        <p>Да. В течение 7 дней после первой оплаты возвращаем полную сумму — просто напишите в поддержку.</p>
-      </details>
-      <details>
-        <summary>Вы храните логи?</summary>
-        <p>Нет. Мы не записываем, какие сайты вы посещаете. Для работы сервиса храним только данные о подписке и количестве устройств.</p>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="cta-final">
-        <h2>Попробуйте 3 дня бесплатно</h2>
-        <p>Если не понравится — просто не продлевайте.</p>
+        <dl class="spec terms">
+          <div>
+            <dt>Оплата</dt>
+            <dd>В боте: СБП, карты РФ и зарубежные, Telegram Stars, криптовалюта.</dd>
+          </div>
+          <div>
+            <dt>Возврат</dt>
+            <dd>Полная сумма в течение 7 дней после первой оплаты. <span>Напишите в поддержку в боте.</span></dd>
+          </div>
+        </dl>
         <a class="btn js-bot" href="#">Открыть бота</a>
       </div>
     </div>
@@ -347,14 +361,15 @@
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="wrap">
     <span>© 2026 ViceVPN</span>
-    <span><a class="js-bot" href="#">Telegram-бот</a> · <a href="#faq">Вопросы</a></span>
+    <a class="js-bot" href="#">Telegram-бот</a>
   </div>
 </footer>
 
 <script>
-  // Ссылка на Telegram-бота: замените на реальное имя, например "https://t.me/vicevpn_bot".
+  // ССЫЛКА НА БОТА. Впишите адрес в BOT_URL, например "https://t.me/vicevpn_bot".
+  // Он подставится во все кнопки и ссылки с классом js-bot.
   var BOT_URL = "";
   if (BOT_URL) {
     document.querySelectorAll(".js-bot").forEach(function (a) {
