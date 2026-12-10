@@ -178,7 +178,7 @@
     </div>
   </div>
 
-  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#3a1352" stop-opacity="0"/>
@@ -206,7 +206,7 @@
       <path id="frond" d="M0 0C30-26 82-30 128 4C120 0 112-2 104-2L110 10C98 2 88-2 78-3L80 9C70 1 60-3 50-4L50 6C38-1 18-3 0 0Z"/>
     </defs>
 
-    <rect x="0" y="0" width="1200" height="280" fill="url(#glow)"/>
+    <rect x="-2400" y="0" width="6000" height="280" fill="url(#glow)"/>
     <g mask="url(#bands)">
       <path d="M560 280a170 170 0 0 1 340 0z" fill="url(#sun)"/>
     </g>
@@ -227,8 +227,8 @@
       <rect x="970" y="222" width="4" height="4"/>
     </g>
 
-    <rect x="0" y="280" width="1200" height="100" fill="url(#sea)"/>
-    <rect x="0" y="279" width="1200" height="2" fill="#2ee6d6" opacity=".7"/>
+    <rect x="-2400" y="280" width="6000" height="100" fill="url(#sea)"/>
+    <rect x="-2400" y="279" width="6000" height="2" fill="#2ee6d6" opacity=".7"/>
     <g fill="#ff8a3d">
       <rect class="ripple" x="590" y="290" width="280" height="3" opacity=".8"/>
       <rect class="ripple" x="615" y="302" width="230" height="3" fill="#ff3d8b" opacity=".75"/>
@@ -238,6 +238,19 @@
     </g>
 
     <g fill="#0a0416">
+      <!-- extra palms, visible only on wide screens -->
+      <path d="M-124 120C-128 211 -167 302 -173 380H-147C-141 302 -120 211 -116 120Z"/>
+      <g transform="translate(-120 118) scale(0.9)"><use href="#frond" transform="rotate(-26)"/><use href="#frond" transform="rotate(10) scale(.95)"/><use href="#frond" transform="rotate(42) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-28)"/><use href="#frond" transform="scale(-1 1) rotate(8) scale(.95)"/><use href="#frond" transform="scale(-1 1) rotate(40) scale(.8)"/><use href="#frond" transform="rotate(-70) scale(.7)"/></g>
+      <path d="M-343 190C-341 256 -331 323 -328 380H-312C-315 323 -335 256 -337 190Z"/>
+      <g transform="translate(-340 188) scale(0.6)"><use href="#frond" transform="rotate(-26)"/><use href="#frond" transform="rotate(10) scale(.95)"/><use href="#frond" transform="rotate(42) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-28)"/><use href="#frond" transform="scale(-1 1) rotate(8) scale(.95)"/><use href="#frond" transform="scale(-1 1) rotate(40) scale(.8)"/><use href="#frond" transform="rotate(-70) scale(.7)"/></g>
+      <path d="M-605 100C-610 198 -656 296 -664 380H-636C-628 296 -600 198 -595 100Z"/>
+      <g transform="translate(-600 98) scale(1.0)"><use href="#frond" transform="rotate(-26)"/><use href="#frond" transform="rotate(10) scale(.95)"/><use href="#frond" transform="rotate(42) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-28)"/><use href="#frond" transform="scale(-1 1) rotate(8) scale(.95)"/><use href="#frond" transform="scale(-1 1) rotate(40) scale(.8)"/><use href="#frond" transform="rotate(-70) scale(.7)"/></g>
+      <path d="M1326 130C1330 218 1351 305 1357 380H1383C1377 305 1338 218 1334 130Z"/>
+      <g transform="translate(1330 128) scale(0.9)"><use href="#frond" transform="rotate(-26)"/><use href="#frond" transform="rotate(10) scale(.95)"/><use href="#frond" transform="rotate(42) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-28)"/><use href="#frond" transform="scale(-1 1) rotate(8) scale(.95)"/><use href="#frond" transform="scale(-1 1) rotate(40) scale(.8)"/><use href="#frond" transform="rotate(-70) scale(.7)"/></g>
+      <path d="M1557 200C1555 263 1535 326 1532 380H1548C1551 326 1561 263 1563 200Z"/>
+      <g transform="translate(1560 198) scale(0.6)"><use href="#frond" transform="rotate(-26)"/><use href="#frond" transform="rotate(10) scale(.95)"/><use href="#frond" transform="rotate(42) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-28)"/><use href="#frond" transform="scale(-1 1) rotate(8) scale(.95)"/><use href="#frond" transform="scale(-1 1) rotate(40) scale(.8)"/><use href="#frond" transform="rotate(-70) scale(.7)"/></g>
+      <path d="M1795 110C1800 204 1828 299 1836 380H1864C1856 299 1810 204 1805 110Z"/>
+      <g transform="translate(1800 108) scale(1.0)"><use href="#frond" transform="rotate(-26)"/><use href="#frond" transform="rotate(10) scale(.95)"/><use href="#frond" transform="rotate(42) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(-28)"/><use href="#frond" transform="scale(-1 1) rotate(8) scale(.95)"/><use href="#frond" transform="scale(-1 1) rotate(40) scale(.8)"/><use href="#frond" transform="rotate(-70) scale(.7)"/></g>
       <!-- left palm -->
       <path d="M262 108C254 190 236 290 196 380H226C258 290 272 190 272 108Z"/>
       <g transform="translate(266 106)">
